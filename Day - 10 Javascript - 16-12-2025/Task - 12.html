@@ -1,0 +1,41 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <body>
+    <script>
+    const employees = [
+        { id: 1, name: "Bhuvi", position: "Developer" },
+        { id: 2, name: "Yuva", position: "Designer" }
+    ];
+
+    // Function to add a new object dynamically
+    function addEmployee() {
+        const newEmployee = {
+            id: employees.length + 1,
+            name: "Prasath",
+            position: "Tester"
+        };
+
+        employees.push(newEmployee); // Add object
+
+        // Display updated array
+        document.write("<h3>Employee List</h3>");
+        employees.forEach(emp => {
+            document.write(
+                "ID: " + emp.id + "<br>" +
+                "Name: " + emp.name + "<br>" +
+                "Position: " + emp.position + "<br><br>"
+            );
+        });
+    }
+
+    // Call function
+    addEmployee();
+</script>
+
+ </body>
+ </html>

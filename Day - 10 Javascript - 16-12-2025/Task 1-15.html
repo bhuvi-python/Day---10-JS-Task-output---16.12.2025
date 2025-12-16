@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    //Task -1 Create an array of employees with name, age, and position.
+          const employees=[{name:"bhuvi",age:25,Position: "AI Python developer"},
+                         {name:"Yuva",age:28,Position: "C++ Developer"},
+                         {name:"Prasath",age:20,Position: "Web designer"}];
+        // Display employees data
+        for(i=0;i<=employees.length;i++)
+         {
+        document.write("Task - 1 Create an array :"+"<br><br>"+"Name"+employees[i].name+"<br>"+
+                        "Age: " + employees[i].age + "<br>" +
+                        "Position: " + employees[i].position + "<br><br>");
+        }
+        </script><hr>
+
+    <script>
+        //Task - 3 Sort an array of objects by age in ascending order.    
+     
+    const employees1 = [
+        { name: "Bhuvi", age: 25, position: "AI Python Developer" },
+        { name: "Yuva", age: 28, position: "C++ Developer" },
+        { name: "Prasath", age: 20, position: "Web Designer" }
+    ];
+
+    // Sort by age (ascending)
+    employees1.sort((a, b) => a.age - b.age);
+
+    // Display sorted result
+    employees1.forEach(emp => {
+        document.write("Task - 3 Sort:"+"<br><br>"+
+            "Name: " + emp.name + "<br>" +
+            "Age: " + emp.age + "<br>" +
+            "Position: " + emp.position + "<br><br>"
+        );
+    });
+     </script><hr>
+    
+<script>
+        //Task - 4 Filter an array to show only students with grade 'A'.  
+    const students = [
+        { name: "Bhuvi", grade: "A", marks: 92 },
+        { name: "Yuva", grade: "B", marks: 78 },
+        { name: "Prasath", grade: "A", marks: 88 },
+        { name: "Divya", grade: "C", marks: 65 }
+    ];
+
+    // Filter students with grade 'A'
+    const gradeAStudents = students.filter(student => student.grade === "A");
+
+    // Display result
+    gradeAStudents.forEach(student => {
+        document.write(
+            "Name: " + student.name + "<br>" +
+            "Grade: " + student.grade + "<br>" +
+            "Marks: " + student.marks + "<br><br>"
+        );
+    });
+</script><hr>
+
+ <script>
+    //Find a specific product in an array by name.  
+ 
+    const products = [
+        { name: "Laptop", price: 75000 },
+        { name: "Mobile", price: 25000 },
+        { name: "Headphones", price: 3000 },
+        { name: "Tablet", price: 40000 }
+    ];
+
+    // Find product with name "Mobile"
+    const foundProduct = products.find(product => product.name === "Mobile");
+
+    // Display result
+    if (foundProduct) {
+        document.write(
+            "Product Name: " + foundProduct.name + "<br>" +
+            "Price: ₹" + foundProduct.price
+        );
+    } else {
+        document.write("Product not found");
+    }
+  </script><hr>
+
+<script>
+ //Task - 6 Convert an array of objects to only an array of names. 
+ const student = [
+        { name: "Bhuvi", age: 25, grade: "A" },
+        { name: "Yuva", age: 28, grade: "B" },
+        { name: "Prasath", age: 20, grade: "A" }
+    ];
+
+    // Convert to array of names
+    const names = student.map(student => student.name);
+
+    // Display result
+    document.write(names); 
+</script><hr>
+
+<script>
+    //Task - 7 Modify an object inside an array and update its value.  
+ 
+    const employee = [
+        { id: 1, name: "Bhuvi", position: "Developer", salary: 40000 },
+        { id: 2, name: "Yuva", position: "Tester", salary: 30000 },
+        { id: 3, name: "Prasath", position: "Designer", salary: 35000 }
+    ];
+
+    // Update salary of employee with id = 2
+    employee.forEach(emp => {
+        if (emp.id === 2) {
+            emp.salary = 45000;   // modifying value
+        }
+    });
+
+    // Display updated array
+    console.log(employee);
+ </script>
+   <script>
+    //Task - 8 Count how many objects meet a specific condition.  
+     
+    const student1 = [
+        { name: "Bhuvi", grade: "A", marks: 92 },
+        { name: "Yuva", grade: "B", marks: 78 },
+        { name: "Prasath", grade: "A", marks: 88 },
+        { name: "Divya", grade: "C", marks: 65 }
+    ];
+
+    // Count students with grade 'A'
+    const countA = student1.filter(student1 => student1.grade === "A").length;
+
+    // Display result
+    document.write("Number of students with Grade A: " + countA);
+    </script><hr>
+ 
+
+  <script>
+    // Task - 10: Group objects based on a property value  
+    const employee2 = [
+        { name: "Bhuvi", position: "Developer" },
+        { name: "Yuva", position: "Developer" },
+        { name: "Prasath", position: "Designer" },
+        { name: "Divya", position: "Tester" },
+        { name: "Karthik", position: "Designer" }
+    ];
+
+    // Group by position
+    const groupedEmployees = employee2.reduce((group, emp) => {
+        if (!group[emp.position]) {
+            group[emp.position] = [];
+        }
+        group[emp.position].push(emp);
+        return group;
+    }, {});
+
+    // Display grouped employees using document.write
+    for (let position in groupedEmployees) {
+        document.write("<h3>" + position + "</h3>");
+
+        groupedEmployees[position].forEach(emp => {
+            document.write("Name: " + emp.name + "<br>");
+        });
+
+        document.write("<br>");
+    }
+</script><hr>
+
+<script>
+    //Task - 11 Remove a specific object from an array by property
+  
+    const employee3 = [
+        { id: 1, name: "Bhuvi", position: "Developer" },
+        { id: 2, name: "Yuva", position: "Designer" },
+        { id: 3, name: "Prasath", position: "Tester" }
+    ];
+
+    // Remove employee whose name is "Yuva"
+    const updatedEmployees = employee3.filter(emp => emp.name !== "Yuva");
+
+    // Display result
+    updatedEmployees.forEach(emp => {
+        document.write(
+            "ID: " + emp.id + "<br>" +
+            "Name: " + emp.name + "<br>" +
+            "Position: " + emp.position + "<br><br>"
+        );
+    });
+ </script><hr>
+
+ <script>
+    //Task - 13  Merge two arrays of objects
+ 
+    const employees4 = [
+        { id: 1, name: "Bhuvi", position: "Developer" },
+        { id: 2, name: "Yuva", position: "Designer" }
+    ];
+
+    const employees5 = [
+        { id: 3, name: "Prasath", position: "Tester" },
+        { id: 4, name: "Divya", position: "HR" }
+    ];
+
+    // Merge arrays
+    const mergedEmployees = [...employees4, ...employees5];
+
+    // Display merged result using document.write
+    document.write("<h3>Merged Employee List</h3>");
+
+    mergedEmployees.forEach(emp => {
+        document.write(
+            "ID: " + emp.id + "<br>" +
+            "Name: " + emp.name + "<br>" +
+            "Position: " + emp.position + "<br><br>"
+        );
+    });
+</script><hr>
+
+<script>
+    //Task - 15 Create a function to calculate the total stock in an inventory.
+
+    const inventory = [
+        { product: "Laptop", stock: 10 },
+        { product: "Mobile", stock: 25 },
+        { product: "Tablet", stock: 15 },
+        { product: "Headphones", stock: 30 } ];
+
+    // Function to calculate total stock
+    function calculateTotalStock(items) {
+        let total = 0;
+
+        items.forEach(item => {
+            total += item.stock;
+        });
+
+        return total;
+    }
+
+    // Display result
+    document.write("Total Stock: " + calculateTotalStock(inventory));
+</script>
+ 
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        input {
+            padding: 8px;
+            width: 250px;
+            margin-bottom: 10px;
+        }
+        .item {
+            padding: 6px;
+            border-bottom: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+<!-- Task - 9 Implement a search function to find objects dynamically.-->
+<h2>Search Employees</h2>
+<input type="text" id="searchInput" placeholder="Search by name or position">
+
+<div id="results"></div>
+
+<script>
+    const employees = [
+        { name: "Bhuvi", position: "AI Python Developer" },
+        { name: "Yuva", position: "C++ Developer" },
+        { name: "Prasath", position: "Web Designer" },
+        { name: "Divya", position: "QA Engineer" }
+    ];
+
+    function searchData() {
+        const searchValue = document.getElementById("searchInput").value.toLowerCase();
+        const resultDiv = document.getElementById("results");
+
+        resultDiv.innerHTML = "";
+
+        const filteredData = employees.filter(emp =>
+            emp.name.toLowerCase().includes(searchValue) ||
+            emp.position.toLowerCase().includes(searchValue)
+        );
+
+        filteredData.forEach(emp => {
+            resultDiv.innerHTML += `
+                <div class="item">
+                    <strong>${emp.name}</strong> - ${emp.position}
+                </div>
+            `;
+        });
+
+        if (filteredData.length === 0) {
+            resultDiv.innerHTML = "No results found";
+        }
+    }
+
+    // Attach event listener
+    document.getElementById("searchInput").addEventListener("keyup", searchData);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clone Array of Objects</title>
+</head>
+<body>
+
+<script>
+    // Task - 14: Clone an array of objects without affecting the original.
+ 
+    const employees = [
+        { id: 1, name: "Bhuvi", position: "Developer" },
+        { id: 2, name: "Yuva", position: "Designer" }
+    ];
+
+    // Clone array of objects
+    const clonedEmployees = employees.map(emp => ({ ...emp }));
+
+    // Modify cloned array
+    clonedEmployees[0].name = "Modified Name";
+
+    // Display results
+    document.write("<h3>Original Array</h3>");
+    employees.forEach(emp => {
+        document.write(emp.name + "<br>");
+    });
+
+    document.write("<h3>Cloned Array</h3>");
+    clonedEmployees.forEach(emp => {
+        document.write(emp.name + "<br>");
+    });
+</script>
+
+<hr>
+
+</body>
+</html>
